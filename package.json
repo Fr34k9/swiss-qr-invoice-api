@@ -9,8 +9,33 @@
     "dev": "node --watch src/server.js"
   },
   "license": "MIT",
+  "author": {
+    "name": "Cedric Steiger",
+    "url": "https://csteiger.ch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fr34k9/swiss-qr-invoice-api.git"
+  },
+  "homepage": "https://swiss-qr-bill.fr34k.ch",
+  "bugs": {
+    "url": "https://github.com/Fr34k9/swiss-qr-invoice-api/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "swiss-qr-bill",
+    "qr-invoice",
+    "swiss-payment-standard",
+    "pdf-generation",
+    "api",
+    "express"
+  ],
   "dependencies": {
     "express": "^4.21.2",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
     "morgan": "^1.10.0",
     "pdfkit": "^0.15.2",
     "sharp": "^0.33.5",
