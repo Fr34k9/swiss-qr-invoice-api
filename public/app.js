@@ -148,11 +148,13 @@ function renderCurlExamples(example) {
   setHighlighted(document.getElementById("example-json"), JSON.stringify(fullBody, null, 2), "json");
 
   for (const format of ["pdf", "svg", "png"]) {
-    const cmd = `curl -X POST "https://your-domain.example/api/qr-bill?format=${format}" \\
+    const cmd = `curl -X POST "https://swiss-qr-bill.fr34k.ch/api/qr-bill?format=${format}" \\
   -H "Content-Type: application/json" \\
   -d '${JSON.stringify(fullBody)}' \\
   -o qr-bill.${format}`;
-    setHighlighted(document.getElementById(`curl-${format}`), cmd, "bash");
+    for (const el of document.querySelectorAll(`[data-curl-format="${format}"]`)) {
+      setHighlighted(el, cmd, "bash");
+    }
   }
 }
 

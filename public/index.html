@@ -30,7 +30,7 @@
       <a href="#reference">Reference</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-secondary" href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-secondary" href="https://github.com/Fr34k9/swiss-qr-invoice-api" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-primary" href="#try-it">Try it live</a>
     </div>
   </div>
@@ -43,7 +43,7 @@
       <div class="hero-copy">
         <span class="badge-pill">REST API &middot; PDF / SVG / PNG</span>
         <h1>Generate spec-compliant Swiss QR bills with one API call</h1>
-        <p class="hero-lead">POST a JSON payload, get back a print-ready QR invoice &mdash; PDF, SVG or PNG &mdash; in milliseconds. Built on the open-source <a href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">swissqrbill</a> engine.</p>
+        <p class="hero-lead">POST a JSON payload, get back a print-ready QR invoice &mdash; PDF, SVG or PNG &mdash; in milliseconds. The data model and validation come straight from the open-source <a href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">swissqrbill</a> npm package.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#try-it">Try it live</a>
           <a class="btn btn-secondary btn-lg" href="#quickstart">Read the docs</a>
@@ -76,11 +76,11 @@ Content-Type: application/json
 Content-Type: application/json</code></pre>
         </div>
         <div class="code-block code-block-dark">
-          <button type="button" class="copy-btn" data-copy-target="curl-pdf">Copy</button>
-          <pre><code id="curl-pdf" class="lang-bash">loading&hellip;</code></pre>
+          <button type="button" class="copy-btn" data-copy-target="curl-pdf-quickstart">Copy</button>
+          <pre><code id="curl-pdf-quickstart" data-curl-format="pdf" class="lang-bash">loading&hellip;</code></pre>
         </div>
       </div>
-      <p class="hint">Swap <code>format=pdf</code> for <code>svg</code> or <code>png</code> &mdash; full examples and every parameter are in the <a href="#reference">reference</a> below.</p>
+      <p class="hint">Swap <code>format=pdf</code> for <code>svg</code> or <code>png</code> &mdash; the full request body and matching examples for every format are in the <a href="#reference">reference</a> below.</p>
     </div>
   </section>
 
@@ -257,7 +257,7 @@ Content-Type: application/json</code></pre>
           </div>
         </form>
 
-        <div class="result-panel card" >
+        <div class="result-panel card">
           <div id="result" aria-live="polite">
             <p class="result-placeholder">Your generated QR bill will appear here.</p>
           </div>
@@ -269,30 +269,8 @@ Content-Type: application/json</code></pre>
   <section class="section" id="reference" aria-labelledby="reference-label">
     <div class="section-inner">
       <span class="badge-pill">Reference</span>
-      <h2 id="reference-label">Every field, in detail</h2>
-
-      <div class="table-card card">
-        <table>
-          <thead><tr><th>Field</th><th>Required</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td><code>creditor.account</code></td><td>yes</td><td>IBAN (CH/LI). Use a QR-IBAN if you want a QR-Reference.</td></tr>
-            <tr><td><code>creditor.name / address / buildingNumber / zip / city / country</code></td><td>yes</td><td>Max lengths per spec: name 70, address 70, zip 16, city 35, country 2 (ISO).</td></tr>
-            <tr><td><code>debtor</code></td><td>no</td><td>Same shape as creditor (without <code>account</code>). Omit entirely for "no debtor".</td></tr>
-            <tr><td><code>currency</code></td><td>yes</td><td><code>CHF</code> or <code>EUR</code>.</td></tr>
-            <tr><td><code>amount</code></td><td>no</td><td>Number, max 12 digits. Omit for an open amount.</td></tr>
-            <tr><td><code>reference</code></td><td>no*</td><td>QR-Reference (27 chars) if using a QR-IBAN, or Creditor Reference / ISO 11649 (max 25 chars). *Required when <code>creditor.account</code> is a QR-IBAN.</td></tr>
-            <tr><td><code>additionalInformation</code></td><td>no</td><td>Max 140 chars (combined with <code>message</code>).</td></tr>
-            <tr><td><code>message</code></td><td>no</td><td>Max 140 chars (combined with <code>additionalInformation</code>).</td></tr>
-            <tr><td><code>av1</code> / <code>av2</code></td><td>no</td><td>Alternative payment scheme strings, max 100 chars each.</td></tr>
-            <tr><td><code>options.language</code></td><td>no</td><td><code>DE</code> (default), <code>EN</code>, <code>FR</code>, <code>IT</code>, <code>RM</code>.</td></tr>
-            <tr><td><code>options.outlines</code></td><td>no</td><td>Boolean, default <code>true</code>. Disable if printing on perforated paper.</td></tr>
-            <tr><td><code>options.scissors</code></td><td>no</td><td>Boolean, default <code>true</code>. Shows scissors icon instead of "Separate before paying in" text.</td></tr>
-            <tr><td><code>options.separate</code></td><td>no</td><td><strong>PDF only.</strong> Boolean, default <code>false</code>. Shows "Separate before paying in" text instead of scissors.</td></tr>
-            <tr><td><code>options.fontName</code></td><td>no</td><td><code>Helvetica</code> (default, the only one supported for <code>pdf</code>). <code>svg</code>/<code>png</code> also support <code>Arial</code>, <code>Frutiger</code>, <code>Liberation Sans</code>.</td></tr>
-            <tr><td><code>options.pngDensity</code></td><td>no</td><td><strong>PNG only.</strong> Rendering DPI, default <code>144</code>. Higher = larger, sharper image.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2 id="reference-label">Request body &amp; examples</h2>
+      <p class="section-lead">Every field's shape, validation rule and default mirrors the underlying <a href="https://github.com/schoero/swissqrbill#readme" target="_blank" rel="noopener">swissqrbill</a> package 1:1 &mdash; its README is the full field-by-field reference.</p>
 
       <h3>Full request body</h3>
       <div class="code-block code-block-dark">
@@ -300,15 +278,23 @@ Content-Type: application/json</code></pre>
         <pre><code id="example-json" class="lang-json">loading example&hellip;</code></pre>
       </div>
 
-      <h3>All formats</h3>
-      <div class="code-block code-block-dark">
-        <button type="button" class="copy-btn" data-copy-target="curl-svg">Copy</button>
-        <pre><code id="curl-svg" class="lang-bash">loading&hellip;</code></pre>
-      </div>
-      <div class="code-block code-block-dark">
-        <button type="button" class="copy-btn" data-copy-target="curl-png">Copy</button>
-        <pre><code id="curl-png" class="lang-bash">loading&hellip;</code></pre>
-      </div>
+      <details class="examples-toggle">
+        <summary>Show curl examples for all formats</summary>
+        <div class="examples-toggle-body">
+          <div class="code-block code-block-dark">
+            <button type="button" class="copy-btn" data-copy-target="curl-pdf-ref">Copy</button>
+            <pre><code id="curl-pdf-ref" data-curl-format="pdf" class="lang-bash">loading&hellip;</code></pre>
+          </div>
+          <div class="code-block code-block-dark">
+            <button type="button" class="copy-btn" data-copy-target="curl-svg-ref">Copy</button>
+            <pre><code id="curl-svg-ref" data-curl-format="svg" class="lang-bash">loading&hellip;</code></pre>
+          </div>
+          <div class="code-block code-block-dark">
+            <button type="button" class="copy-btn" data-copy-target="curl-png-ref">Copy</button>
+            <pre><code id="curl-png-ref" data-curl-format="png" class="lang-bash">loading&hellip;</code></pre>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -323,7 +309,7 @@ Content-Type: application/json</code></pre>
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <p>Source data model and validation come straight from the <a href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">swissqrbill</a> npm package.</p>
+    <p>Made with &hearts; by <a href="https://csteiger.ch" target="_blank" rel="noopener">csteiger.ch</a></p>
   </div>
 </footer>
 

@@ -439,42 +439,54 @@ button.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .code-block:not(.code-block-dark) .tok-cmd { color: var(--error); font-weight: 600; }
 .code-block:not(.code-block-dark) .tok-flag { color: #a1530a; }
 
-/* ========== tables ========== */
+/* ========== inline code & collapsible examples ========== */
 
-.table-card { padding: var(--space-lg); margin-bottom: var(--space-xl); overflow-x: auto; }
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-variant-numeric: tabular-nums;
-}
-
-th, td {
-  border-bottom: 1px solid var(--hairline);
-  padding: var(--space-sm) var(--space-base) var(--space-sm) 0;
-  text-align: left;
-  font-size: 14px;
-  vertical-align: top;
-}
-
-td code, .section-inner p code, .hint code {
+.section-inner p code, .hint code {
   background: var(--surface-strong);
   border-radius: var(--r-xs);
   padding: 2px 5px;
   font-size: 0.9em;
 }
 
-thead th {
-  border-bottom: 2px solid var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  padding-bottom: var(--space-sm);
+.examples-toggle {
+  margin-top: var(--space-lg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  padding: var(--space-base) var(--space-lg);
 }
 
-tbody tr:last-child td { border-bottom: none; }
+.examples-toggle summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.examples-toggle summary::-webkit-details-marker { display: none; }
+
+.examples-toggle summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 150ms ease-out;
+  flex-shrink: 0;
+}
+
+.examples-toggle[open] summary::after { transform: rotate(-135deg); }
+
+.examples-toggle-body {
+  display: grid;
+  gap: var(--space-base);
+  margin-top: var(--space-lg);
+}
 
 /* ========== try-it / form ========== */
 
@@ -489,10 +501,6 @@ tbody tr:last-child td { border-bottom: none; }
   grid-template-columns: 1fr;
   gap: var(--space-lg);
   align-items: start;
-}
-
-@media (min-width: 1024px) {
-  .try-it-grid { grid-template-columns: 1.3fr 1fr; }
 }
 
 .form-card { padding: var(--space-xl); }
@@ -520,7 +528,7 @@ legend {
 
 .fieldset-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-base) var(--space-lg);
   align-content: start;
 }
