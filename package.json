@@ -1,0 +1,19 @@
+{
+  "name": "swiss-qr-invoice-api",
+  "version": "1.0.0",
+  "description": "API and demo page for generating Swiss QR invoices (PDF, SVG, PNG)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "pdfkit": "^0.15.2",
+    "sharp": "^0.33.5",
+    "swissqrbill": "^4.3.0"
+  }
+}

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>Swiss QR Invoice API</title>
+<meta name="description" content="Generate spec-compliant Swiss QR bills as PDF, SVG or PNG from a single JSON request." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#try-it">Skip to live demo</a>
+
+<header class="site-header" id="top">
+  <div class="site-header-inner">
+    <a class="brand" href="#top">
+      <svg class="swiss-mark" viewBox="0 0 32 32" role="img" aria-label="Swiss cross">
+        <rect class="swiss-mark-bg" width="32" height="32" rx="7" />
+        <rect class="swiss-mark-fg" x="13" y="7" width="6" height="18" />
+        <rect class="swiss-mark-fg" x="7" y="13" width="18" height="6" />
+      </svg>
+      <span class="brand-name">Swiss QR Invoice API</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#try-it">Try it</a>
+      <a href="#reference">Reference</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-secondary" href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary" href="#try-it">Try it live</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="badge-pill">REST API &middot; PDF / SVG / PNG</span>
+        <h1>Generate spec-compliant Swiss QR bills with one API call</h1>
+        <p class="hero-lead">POST a JSON payload, get back a print-ready QR invoice &mdash; PDF, SVG or PNG &mdash; in milliseconds. Built on the open-source <a href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">swissqrbill</a> engine.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#try-it">Try it live</a>
+          <a class="btn btn-secondary btn-lg" href="#quickstart">Read the docs</a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <div class="code-block code-block-dark">
+          <pre><code class="lang-bash">POST /api/qr-bill?format=pdf
+Content-Type: application/json
+
+{
+  <span class="tok-key">"creditor"</span>: { <span class="tok-key">"account"</span>: <span class="tok-string">"CH44 3199 9123 0008 8901 2"</span>, &hellip; },
+  <span class="tok-key">"amount"</span>: <span class="tok-number">1219.55</span>,
+  <span class="tok-key">"currency"</span>: <span class="tok-string">"CHF"</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quickstart" aria-labelledby="quickstart-label">
+    <div class="section-inner">
+      <span class="badge-pill">Quickstart</span>
+      <h2 id="quickstart-label">One endpoint. Three formats.</h2>
+      <p class="section-lead">The response is the raw file (<code>application/pdf</code>, <code>image/svg+xml</code> or <code>image/png</code>). Invalid data returns <code>400</code> with <code>{ "error": "..." }</code>.</p>
+
+      <div class="quickstart-grid">
+        <div class="code-block">
+          <pre><code>POST /api/qr-bill?format=pdf|svg|png
+Content-Type: application/json</code></pre>
+        </div>
+        <div class="code-block code-block-dark">
+          <button type="button" class="copy-btn" data-copy-target="curl-pdf">Copy</button>
+          <pre><code id="curl-pdf" class="lang-bash">loading&hellip;</code></pre>
+        </div>
+      </div>
+      <p class="hint">Swap <code>format=pdf</code> for <code>svg</code> or <code>png</code> &mdash; full examples and every parameter are in the <a href="#reference">reference</a> below.</p>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="try-it" aria-labelledby="try-it-label">
+    <div class="section-inner">
+      <span class="badge-pill">Try it</span>
+      <h2 id="try-it-label">Live demo</h2>
+      <p class="section-lead">Edit any field (prefilled with example data) and generate a live QR bill.</p>
+
+      <div class="try-it-grid">
+        <form class="card form-card" id="qr-form" novalidate>
+          <p class="form-intro"><span class="req" aria-hidden="true">*</span> marks required fields.</p>
+
+          <fieldset>
+            <legend>Creditor</legend>
+            <div class="fieldset-fields">
+              <div class="field">
+                <label for="creditor-account">IBAN <span class="req" aria-hidden="true">*</span></label>
+                <input id="creditor-account" name="creditor.account" maxlength="26" required data-validate="iban" />
+                <small class="field-error" id="error-creditor.account" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="creditor-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="creditor-name" name="creditor.name" maxlength="70" required />
+                <small class="field-error" id="error-creditor.name" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="creditor-address">Address <span class="req" aria-hidden="true">*</span></label>
+                <input id="creditor-address" name="creditor.address" maxlength="70" required />
+                <small class="field-error" id="error-creditor.address" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="creditor-buildingNumber">Building no.</label>
+                <input id="creditor-buildingNumber" name="creditor.buildingNumber" maxlength="16" />
+                <small class="field-error" id="error-creditor.buildingNumber" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="creditor-zip">ZIP <span class="req" aria-hidden="true">*</span></label>
+                <input id="creditor-zip" name="creditor.zip" maxlength="16" required />
+                <small class="field-error" id="error-creditor.zip" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="creditor-city">City <span class="req" aria-hidden="true">*</span></label>
+                <input id="creditor-city" name="creditor.city" maxlength="35" required />
+                <small class="field-error" id="error-creditor.city" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="creditor-country">Country <span class="req" aria-hidden="true">*</span></label>
+                <input id="creditor-country" name="creditor.country" maxlength="2" required data-validate="country" />
+                <small class="field-error" id="error-creditor.country" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset id="debtor-fieldset">
+            <legend><label class="checkbox-label"><input type="checkbox" id="include-debtor" checked /> Debtor</label></legend>
+            <div class="fieldset-fields" id="debtor-fields">
+              <div class="field">
+                <label for="debtor-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="debtor-name" name="debtor.name" maxlength="70" data-debtor-required />
+                <small class="field-error" id="error-debtor.name" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="debtor-address">Address <span class="req" aria-hidden="true">*</span></label>
+                <input id="debtor-address" name="debtor.address" maxlength="70" data-debtor-required />
+                <small class="field-error" id="error-debtor.address" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="debtor-buildingNumber">Building no.</label>
+                <input id="debtor-buildingNumber" name="debtor.buildingNumber" maxlength="16" />
+                <small class="field-error" id="error-debtor.buildingNumber" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="debtor-zip">ZIP <span class="req" aria-hidden="true">*</span></label>
+                <input id="debtor-zip" name="debtor.zip" maxlength="16" data-debtor-required />
+                <small class="field-error" id="error-debtor.zip" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="debtor-city">City <span class="req" aria-hidden="true">*</span></label>
+                <input id="debtor-city" name="debtor.city" maxlength="35" data-debtor-required />
+                <small class="field-error" id="error-debtor.city" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="debtor-country">Country <span class="req" aria-hidden="true">*</span></label>
+                <input id="debtor-country" name="debtor.country" maxlength="2" data-validate="country" data-debtor-required />
+                <small class="field-error" id="error-debtor.country" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Payment</legend>
+            <div class="fieldset-fields">
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency" name="currency">
+                  <option value="CHF">CHF</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="amount">Amount</label>
+                <input id="amount" name="amount" type="number" step="0.01" min="0" />
+                <small class="field-error" id="error-amount" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="reference">Reference</label>
+                <input id="reference" name="reference" maxlength="35" />
+                <small class="field-error" id="error-reference" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="additionalInformation">Additional information</label>
+                <input id="additionalInformation" name="additionalInformation" maxlength="140" />
+                <small class="field-error" id="error-additionalInformation" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <input id="message" name="message" maxlength="140" />
+                <small class="field-error" id="error-message" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="av1">Alternative scheme 1 (av1)</label>
+                <input id="av1" name="av1" maxlength="100" />
+                <small class="field-error" id="error-av1" role="alert"></small>
+              </div>
+              <div class="field">
+                <label for="av2">Alternative scheme 2 (av2)</label>
+                <input id="av2" name="av2" maxlength="100" />
+                <small class="field-error" id="error-av2" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Output</legend>
+            <div class="fieldset-fields">
+              <div class="field">
+                <label for="options-language">Language</label>
+                <select id="options-language" name="options.language">
+                  <option value="DE">DE</option>
+                  <option value="EN" selected>EN</option>
+                  <option value="FR">FR</option>
+                  <option value="IT">IT</option>
+                  <option value="RM">RM</option>
+                </select>
+              </div>
+              <label class="checkbox-label"><input type="checkbox" name="options.outlines" checked /> Outlines</label>
+              <label class="checkbox-label"><input type="checkbox" name="options.scissors" checked /> Scissors</label>
+              <div class="field" data-format-only="pdf">
+                <label class="checkbox-label"><input type="checkbox" name="options.separate" /> Separate text (PDF only)</label>
+              </div>
+              <div class="field" data-format-only="png">
+                <label for="options-pngDensity">PNG density</label>
+                <input id="options-pngDensity" name="options.pngDensity" type="number" value="144" min="36" max="600" />
+                <small class="field-error" id="error-options.pngDensity" role="alert"></small>
+              </div>
+              <div class="field format-field">
+                <span class="field-label-static">Format</span>
+                <div class="format-options">
+                  <label class="radio-label"><input type="radio" name="format" value="pdf" checked /> PDF</label>
+                  <label class="radio-label"><input type="radio" name="format" value="svg" /> SVG</label>
+                  <label class="radio-label"><input type="radio" name="format" value="png" /> PNG</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" id="generate-btn" class="btn btn-primary">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Generate</span>
+            </button>
+            <p id="form-error" class="form-error" role="alert" aria-live="assertive"></p>
+          </div>
+        </form>
+
+        <div class="result-panel card" >
+          <div id="result" aria-live="polite">
+            <p class="result-placeholder">Your generated QR bill will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reference" aria-labelledby="reference-label">
+    <div class="section-inner">
+      <span class="badge-pill">Reference</span>
+      <h2 id="reference-label">Every field, in detail</h2>
+
+      <div class="table-card card">
+        <table>
+          <thead><tr><th>Field</th><th>Required</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><code>creditor.account</code></td><td>yes</td><td>IBAN (CH/LI). Use a QR-IBAN if you want a QR-Reference.</td></tr>
+            <tr><td><code>creditor.name / address / buildingNumber / zip / city / country</code></td><td>yes</td><td>Max lengths per spec: name 70, address 70, zip 16, city 35, country 2 (ISO).</td></tr>
+            <tr><td><code>debtor</code></td><td>no</td><td>Same shape as creditor (without <code>account</code>). Omit entirely for "no debtor".</td></tr>
+            <tr><td><code>currency</code></td><td>yes</td><td><code>CHF</code> or <code>EUR</code>.</td></tr>
+            <tr><td><code>amount</code></td><td>no</td><td>Number, max 12 digits. Omit for an open amount.</td></tr>
+            <tr><td><code>reference</code></td><td>no*</td><td>QR-Reference (27 chars) if using a QR-IBAN, or Creditor Reference / ISO 11649 (max 25 chars). *Required when <code>creditor.account</code> is a QR-IBAN.</td></tr>
+            <tr><td><code>additionalInformation</code></td><td>no</td><td>Max 140 chars (combined with <code>message</code>).</td></tr>
+            <tr><td><code>message</code></td><td>no</td><td>Max 140 chars (combined with <code>additionalInformation</code>).</td></tr>
+            <tr><td><code>av1</code> / <code>av2</code></td><td>no</td><td>Alternative payment scheme strings, max 100 chars each.</td></tr>
+            <tr><td><code>options.language</code></td><td>no</td><td><code>DE</code> (default), <code>EN</code>, <code>FR</code>, <code>IT</code>, <code>RM</code>.</td></tr>
+            <tr><td><code>options.outlines</code></td><td>no</td><td>Boolean, default <code>true</code>. Disable if printing on perforated paper.</td></tr>
+            <tr><td><code>options.scissors</code></td><td>no</td><td>Boolean, default <code>true</code>. Shows scissors icon instead of "Separate before paying in" text.</td></tr>
+            <tr><td><code>options.separate</code></td><td>no</td><td><strong>PDF only.</strong> Boolean, default <code>false</code>. Shows "Separate before paying in" text instead of scissors.</td></tr>
+            <tr><td><code>options.fontName</code></td><td>no</td><td><code>Helvetica</code> (default, the only one supported for <code>pdf</code>). <code>svg</code>/<code>png</code> also support <code>Arial</code>, <code>Frutiger</code>, <code>Liberation Sans</code>.</td></tr>
+            <tr><td><code>options.pngDensity</code></td><td>no</td><td><strong>PNG only.</strong> Rendering DPI, default <code>144</code>. Higher = larger, sharper image.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Full request body</h3>
+      <div class="code-block code-block-dark">
+        <button type="button" class="copy-btn" data-copy-target="example-json">Copy</button>
+        <pre><code id="example-json" class="lang-json">loading example&hellip;</code></pre>
+      </div>
+
+      <h3>All formats</h3>
+      <div class="code-block code-block-dark">
+        <button type="button" class="copy-btn" data-copy-target="curl-svg">Copy</button>
+        <pre><code id="curl-svg" class="lang-bash">loading&hellip;</code></pre>
+      </div>
+      <div class="code-block code-block-dark">
+        <button type="button" class="copy-btn" data-copy-target="curl-png">Copy</button>
+        <pre><code id="curl-png" class="lang-bash">loading&hellip;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="section-inner">
+      <h2>Ready to bill in Swiss QR format?</h2>
+      <p class="section-lead">No signup, no API key &mdash; just POST your data and get a bill back.</p>
+      <a class="btn btn-primary btn-lg" href="#try-it">Try it live</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>Source data model and validation come straight from the <a href="https://github.com/schoero/swissqrbill" target="_blank" rel="noopener">swissqrbill</a> npm package.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
