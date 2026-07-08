@@ -39,6 +39,6 @@
     "morgan": "^1.10.0",
     "pdfkit": "^0.15.2",
     "sharp": "^0.33.5",
-    "swissqrbill": "^4.3.0"
+    "swissqrbill": "^4.4.0"
   }
 }
